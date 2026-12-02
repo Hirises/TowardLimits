@@ -31,6 +31,7 @@ public class BaseCampManager : MonoBehaviour
     }
 
     public void Setup(){
+        GameManager.instance.PrepareUpcomingStages();
         stageText.text = string.Format(stageTextFormat, GameManager.instance.playerData.stage);
         persuadedText.text = $"{GameManager.instance.playerData.Persuaded}%";
         proveText.text = $"{GameManager.instance.playerData.Prove}%";
@@ -47,7 +48,7 @@ public class BaseCampManager : MonoBehaviour
     }
 
     public void StartGame(Polar direction){
-        GameManager.instance.SetRandomStage(direction);
+        GameManager.instance.SelectPreparedStage(direction);
         LoadingScene.instance.ShowAndLoad("Game", GameManager.instance.MIN_LOADING_DELAY).Forget();
     }
 

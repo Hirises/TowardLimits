@@ -210,8 +210,8 @@ public class CombatManager : MonoBehaviour
     /// </summary>
     public void SetupGame(){
         placementUIRoot.Hide();
-        if(GameManager.instance.currentStage == null){
-            GameManager.instance.SetRandomStage(GameManager.instance.playerData.direction);
+        if(GameManager.instance.currentStagePlan == null || GameManager.instance.currentStagePlan.StageNumber != GameManager.instance.playerData.stage){
+            GameManager.instance.SelectPreparedStage(GameManager.instance.playerData.direction);
         }
         currentStage = GameManager.instance.currentStage;
         currentWave = -1;
@@ -274,7 +274,7 @@ public class CombatManager : MonoBehaviour
             currentWaveChart = preparedNextWaveChart;
             preparedNextWaveChart = null;
         }else{
-            currentWaveChart = ChooseRandomWaveChart(currentWave, GameManager.instance.playerData.direction, currentWave == currentStage.waveCount - 1);
+            currentWaveChart = GameManager.instance.currentStagePlan.Waves[currentWave];
             currentWaveChart.Load();
         }
         isNextWaveWarningShown = false;
@@ -293,7 +293,7 @@ public class CombatManager : MonoBehaviour
 
     private void ShowNextWaveWarningMark(){
         isNextWaveWarningShown = true;
-        preparedNextWaveChart = ChooseRandomWaveChart(currentWave + 1, GameManager.instance.playerData.direction, currentWave + 1 == currentStage.waveCount - 1);
+        preparedNextWaveChart = GameManager.instance.currentStagePlan.Waves[currentWave + 1];
         preparedNextWaveChart.Load();
         combatUIRoot.ShowWarningMark(preparedNextWaveChart);
         if(GameManager.instance.playerData.stage == 0 && currentWave + 1 == 1){
@@ -699,7 +699,7 @@ public class CombatManager : MonoBehaviour
     public void StartPlacementPhase(){
         EndCombatPhase();
         phase = Phase.Placement;
-        currentWaveChart = ChooseRandomWaveChart(currentWave, GameManager.instance.playerData.direction, currentWave == currentStage.waveCount - 1);
+        currentWaveChart = GameManager.instance.currentStagePlan.Waves[currentWave];
         currentWaveChart.Load();
         placementUIRoot.Show_Placement();
         combatUIRoot.Show_Placement();
@@ -811,16 +811,6 @@ public class CombatManager : MonoBehaviour
         }
     }
 
-    public WaveModel ChooseRandomWaveChart(int difficulty, Polar polar, bool forFinalBoss){
-        int stage = GameManager.instance.playerData.stage;
-        WaveModel[] waveChart = DataFetcher.waveData.Where(w => w.difficulty.x <= difficulty && (w.difficulty.y < 0 || difficulty <= w.difficulty.y)  
-            && (w.polar == polar || w.polar == Polar.Both || polar == Polar.Both) && w.forFinalBoss == forFinalBoss
-            && w.stageRange.x <= stage && (w.stageRange.y < 0 || stage <= w.stageRange.y)).ToArray();
-        if(waveChart.Length == 0){
-            throw new Exception($"No wave chart found for difficulty: {difficulty}, polar: {polar}, forFinalBoss: {forFinalBoss}, stage: {stage}");
-        }
-        return waveChart[UnityEngine.Random.Range(0, waveChart.Length)];
-    }
     
     private async UniTask WaveChartSpawnLoop(WaveModel waveChart, CancellationToken ct){
         float time = 0;

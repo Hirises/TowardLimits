@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using UnityEngine;
@@ -26,6 +25,10 @@ public class GameManager : MonoBehaviour
 
     public PlayerData playerData;
     public StageModel currentStage;
+    public StagePlan currentStagePlan { get; private set; }
+
+    private readonly Dictionary<Polar, StagePlan> upcomingStages = new();
+    private int preparedStageNumber = -1;
 
     private void Awake(){
         if(instance != null){
@@ -53,14 +56,27 @@ public class GameManager : MonoBehaviour
         Application.targetFrameRate = 60;
     }
 
-    //해당 방향 스테이지 중 랜덤으로 선택
-    public void SetRandomStage(Polar direction){
+    public void PrepareUpcomingStages(){
+        GetUpcomingStage(Polar.North);
+        GetUpcomingStage(Polar.South);
+    }
+
+    public StagePlan GetUpcomingStage(Polar direction){
+        if(preparedStageNumber != playerData.stage){
+            upcomingStages.Clear();
+            preparedStageNumber = playerData.stage;
+        }
+        if(!upcomingStages.TryGetValue(direction, out StagePlan plan)){
+            plan = StagePlan.Create(playerData.stage, direction);
+            upcomingStages.Add(direction, plan);
+        }
+        return plan;
+    }
+
+    public void SelectPreparedStage(Polar direction){
+        currentStagePlan = GetUpcomingStage(direction);
         playerData.direction = direction;
-        StageModel[] stageDatas = DataFetcher.stageData.Where(stage => stage.stageNumber.x <= playerData.stage 
-            && stage.stageNumber.y >= playerData.stage
-            && (stage.direction == playerData.direction || stage.direction == Polar.Both || playerData.direction == Polar.Both))
-        .ToArray();
-        currentStage = stageDatas[Random.Range(0, stageDatas.Length)];
+        currentStage = currentStagePlan.Stage;
     }
 
     public void SetGameSpeed(float speed)
