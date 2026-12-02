@@ -67,14 +67,18 @@ public class GameManager : MonoBehaviour
             preparedStageNumber = playerData.stage;
         }
         if(!upcomingStages.TryGetValue(direction, out StagePlan plan)){
-            plan = StagePlan.Create(playerData.stage, direction);
+            StagePlan.TryCreate(playerData.stage, direction, out plan);
             upcomingStages.Add(direction, plan);
         }
         return plan;
     }
 
     public void SelectPreparedStage(Polar direction){
-        currentStagePlan = GetUpcomingStage(direction);
+        StagePlan plan = GetUpcomingStage(direction);
+        if(plan == null){
+            throw new System.InvalidOperationException($"No stage found for stage: {playerData.stage}, direction: {direction}");
+        }
+        currentStagePlan = plan;
         playerData.direction = direction;
         currentStage = currentStagePlan.Stage;
     }

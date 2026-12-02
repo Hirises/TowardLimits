@@ -21,6 +21,7 @@ public class CutsceneManager : MonoBehaviour
     [SerializeField] private List<CutSceneData> cutSceneDatas;
 
     private IEnumerator<CutSceneAction> currentAction;
+    private int dialogueStartFrame;
     public bool isPlaying = false;
     public float originGameSpeed;
     public bool isWaiting = false;
@@ -57,7 +58,16 @@ public class CutsceneManager : MonoBehaviour
     }
 
     public void PlayCutScene(CutSceneData cutSceneData){
-        currentAction = cutSceneData.GetEnumerator();
+        PlayActions(cutSceneData.GetEnumerator());
+    }
+
+    public void PlayDialogue(CutSceneAction dialogue){
+        PlayActions(new List<CutSceneAction>{ dialogue }.GetEnumerator());
+    }
+
+    private void PlayActions(IEnumerator<CutSceneAction> actions){
+        currentAction = actions;
+        dialogueStartFrame = Time.frameCount;
         cutsceneRoot.SetActive(true);
         isPlaying = true;
         isWaiting = false;
@@ -76,7 +86,7 @@ public class CutsceneManager : MonoBehaviour
     }
 
     private void Update(){
-        if(currentAction != null){
+        if(currentAction != null && Time.frameCount > dialogueStartFrame){
             if((Input.anyKeyDown || Input.GetMouseButtonDown(0)) && !LoadingScene.instance.isLoading){
                 NextAction();
             }

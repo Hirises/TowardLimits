@@ -17,12 +17,13 @@ public sealed class StagePlan
         Waves = Array.AsReadOnly(waves);
     }
 
-    public static StagePlan Create(int stageNumber, Polar direction){
+    public static bool TryCreate(int stageNumber, Polar direction, out StagePlan plan){
+        plan = null;
         StageModel[] stages = DataFetcher.stageData.Where(stage => stage.stageNumber.x <= stageNumber
             && stage.stageNumber.y >= stageNumber
             && (stage.direction == direction || stage.direction == Polar.Both || direction == Polar.Both)).ToArray();
         if(stages.Length == 0){
-            throw new InvalidOperationException($"No stage found for stage: {stageNumber}, direction: {direction}");
+            return false;
         }
         StageModel selectedStage = stages[UnityEngine.Random.Range(0, stages.Length)];
         WaveModel[] waves = new WaveModel[selectedStage.waveCount];
@@ -46,6 +47,7 @@ public sealed class StagePlan
                 enemyList = source.enemyList,
             };
         }
-        return new StagePlan(stageNumber, direction, selectedStage, waves);
+        plan = new StagePlan(stageNumber, direction, selectedStage, waves);
+        return true;
     }
 }

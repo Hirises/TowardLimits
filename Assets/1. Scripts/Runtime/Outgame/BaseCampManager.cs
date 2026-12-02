@@ -16,6 +16,7 @@ public class BaseCampManager : MonoBehaviour
     [SerializeField] private string stageTextFormat = "Stage {0}";
     [SerializeField] private TMP_Text persuadedText;
     [SerializeField] private TMP_Text proveText;
+    [SerializeField] private Sprite stageInfoSpeakerSprite;
     private void Awake(){
         instance = this;
     }
@@ -50,6 +51,20 @@ public class BaseCampManager : MonoBehaviour
     public void StartGame(Polar direction){
         GameManager.instance.SelectPreparedStage(direction);
         LoadingScene.instance.ShowAndLoad("Game", GameManager.instance.MIN_LOADING_DELAY).Forget();
+    }
+
+    public void ShowStageInfo(){
+        if(CutsceneManager.instance.isPlaying) return;
+        string dialogue = StageInfoDialogue.Build(
+            GameManager.instance.GetUpcomingStage(Polar.North),
+            GameManager.instance.GetUpcomingStage(Polar.South),
+            GameManager.instance.commonSettings);
+        CutsceneManager.instance.PlayDialogue(new CutSceneAction{
+            name = "싱크함수",
+            text = dialogue,
+            sprite = stageInfoSpeakerSprite,
+            isLeft = true,
+        });
     }
 
     public void SetCanvasState(int index)

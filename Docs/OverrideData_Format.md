@@ -32,13 +32,34 @@
 
 ```json
 {
-  "initalUnitlist": [0, 1, 2]
+  "initalUnitlist": [0, 1, 2],
+  "skillCost": 40.0,
+  "skillGagePerSecond": 10.0,
+  "startSkillGage": 100.0,
+  "maxSkillGage": 100.0,
+  "backgroundScrollSpeed": 5.0,
+  "regularHealRatio": 0.3,
+
+  "stageInfoDialogue": "북쪽으로 가면 {0}! 남쪽으로는 {1}! 적들이 매복 중이니 조심해!",
+  "bossStageInfoDialogue": "조심해! 보스가 나타났어. 북쪽은 {0}, 남쪽은 {1}! 단단히 준비하고 출발하자!",
+  "finalBossStageInfoDialogue": "마지막 결전이야! 최종 보스가 나타났어. 북쪽은 {0}, 남쪽은 {1}! 모두 힘을 모아야 해!"
 }
 ```
 
 | 필드 | 타입 | 설명 |
 |------|------|------|
 | `initalUnitlist` | `int[]` | 초기 보유 유닛 목록. [UnitType](#unittype) 참조 |
+| `skillCost` | `float` | 스킬 사용 비용 |
+| `skillGagePerSecond` | `float` | 초당 스킬 게이지 회복량 |
+| `startSkillGage` | `float` | 시작 스킬 게이지 |
+| `maxSkillGage` | `float` | 최대 스킬 게이지 |
+| `backgroundScrollSpeed` | `float` | 배경 스크롤 속도 (양수) |
+| `regularHealRatio` | `float` | 원정 복귀 시 체력 회복 비율 |
+| `stageInfoDialogue` | `string` | 일반 스테이지의 망원경 대사 |
+| `bossStageInfoDialogue` | `string` | 극곰(`PolarBear`)이 등장하는 스테이지의 망원경 대사 |
+| `finalBossStageInfoDialogue` | `string` | 대장 극곰(`PolarBear_Captine`)이 등장하는 스테이지의 망원경 대사. 보스 대사보다 우선 |
+
+대사 템플릿은 `{0}`에 북쪽(적분), `{1}`에 남쪽(미분)의 확정된 전체 Wave 적 종류를 넣습니다. 방향별로 종류를 중복 제거하고 이름을 `, `로 연결합니다. 한 종류면 이름 하나를 표시하며, 소환 수가 0인 항목은 제외합니다. 해당 방향에 Stage가 없으면 `진입 불가`, 소환되는 적이 없으면 `적 없음`을 표시합니다. 각 placeholder를 한 번씩 사용하고, 문장에 중괄호 자체를 표시할 때는 `{{`, `}}`로 작성합니다. 어느 한 방향에 보스가 있으면 해당 등급의 템플릿을 선택합니다. 생략한 필드는 기본 에셋의 값을 유지합니다.
 
 ---
 
