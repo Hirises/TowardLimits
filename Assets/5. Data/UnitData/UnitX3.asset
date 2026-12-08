@@ -24,8 +24,8 @@ MonoBehaviour:
     chibiIcon: {fileID: 21300000, guid: e186f99c9b4bc19478073428e54afb01, type: 3}
     unitBehavior: {fileID: 5597600946959197553, guid: d9b94330ecd286b47a2482bc0819ea6a, type: 3}
     maxHealth: 100
-    zeroDEF: 0
-    infDEF: 0
+    zeroResistance: 0
+    infiniteResistance: 0
     attackType: 2
     attack: 50
     attackSpeed: 4

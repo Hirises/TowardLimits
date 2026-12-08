@@ -96,6 +96,7 @@ MonoBehaviour:
   slot: {fileID: 0}
   bulletPrefab: {fileID: 1862663892575932566, guid: 9b4227768982172459bf3be8f91ed8a8, type: 3}
   bulletSpawnPoint: {fileID: 2698420123833964567}
+  skillBulletPrefab: {fileID: 4611092761910305271, guid: 27b9cfeb7aaca3440b4fbd7bf1563037, type: 3}
 --- !u!212 &8468542393031747098 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 3043533634467240903, guid: c158ea06cbb8fde4f9fe1c137c4893c7, type: 3}

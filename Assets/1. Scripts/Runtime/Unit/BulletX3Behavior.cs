@@ -11,7 +11,7 @@ public class BulletX3Behavior : BulletBehavior
 
     public override void OnHitEnemy(EnemyBehavior enemy){
         if(!gameObject.activeInHierarchy) return;
-        enemy.TakeDamage(damage, DamageType.None);
+        enemy.TakeDamage(damage, damageType);
         count--;
         if(count <= 0){
             TryCancel();

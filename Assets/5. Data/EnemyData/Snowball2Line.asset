@@ -16,8 +16,8 @@ MonoBehaviour:
     enemyType: 7
     enemyBehavior: {fileID: 3121038591145658937, guid: 9cd36ceca91d3644b8371af98dfa031d, type: 3}
     health: 120
-    zeroDEF: 0
-    infDEF: 0
+    zeroResistance: 0
+    infiniteResistance: 0
     rangeAttack: 0
     stopAtMiddle: 0
     attackWhileMoving: 0

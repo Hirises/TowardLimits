@@ -87,14 +87,15 @@ public abstract class UnitBehavior : LivingEntity
         CombatManager.instance.CheckGameOver();
     }
 
+    public override bool IsResistant(DamageType type) => type switch
+    {
+        DamageType.Zero => status.model.zeroResistance,
+        DamageType.Infinite => status.model.infiniteResistance,
+        _ => false
+    };
+
     protected override int TakeDamage_Internal(int damage, DamageType type){
         int finalDamage = damage;
-        if(type == DamageType.Zero){
-            finalDamage = Mathf.RoundToInt(damage * (100f / (100 + status.model.zeroDEF)));
-        }
-        else if(type == DamageType.Infinite){
-            finalDamage = Mathf.RoundToInt(damage * (100f / (100 + status.model.infDEF)));
-        }
         status.currentHealth -= finalDamage;
         if(status.currentHealth <= 0){
             OnDeath();

@@ -38,16 +38,21 @@ public abstract class DefaultUnitBehavior : UnitBehavior
     }
 
     public void ShootBullet(int column, float damageRatio, float scale = 1f){
+        ShootBullet(bulletPrefab, column, damageRatio, scale);
+    }
+
+    protected void ShootBullet(BulletBehavior prefab, int column, float damageRatio, float scale = 1f){
         int damage = Mathf.RoundToInt((status.CurrentAttack + slot.DMG_buff) * damageRatio);
         Vector3 position = new Vector3(RelavtiveLineHandler.instance.ColumnX(column), bulletSpawnPoint.position.y, bulletSpawnPoint.position.z);
-        BulletBehavior bullet = Instantiate(bulletPrefab, position, Quaternion.identity, CombatManager.instance.bulletRoot);
+        BulletBehavior bullet = Instantiate(prefab, position, Quaternion.identity, CombatManager.instance.bulletRoot);
         bullet.transform.localScale *= scale;
         var bulletData = new BulletData()
         {
             distance = status.model.attackRange,
             speed = status.model.bulletSpeed + slot.BULLETSPD_buff,
             color = status.model.unitColor,
-            damage = damage
+            damage = damage,
+            damageType = status.model.attackType
         };
         bullet.Shoot(bulletData);
     }

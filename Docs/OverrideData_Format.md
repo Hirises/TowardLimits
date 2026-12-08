@@ -39,6 +39,7 @@
   "maxSkillGage": 100.0,
   "backgroundScrollSpeed": 5.0,
   "regularHealRatio": 0.3,
+  "resistanceDamageReductionPercent": 50.0,
 
   "stageInfoDialogue": "북쪽으로 가면 {0}! 남쪽으로는 {1}! 적들이 매복 중이니 조심해!",
   "bossStageInfoDialogue": "조심해! 보스가 나타났어. 북쪽은 {0}, 남쪽은 {1}! 단단히 준비하고 출발하자!",
@@ -55,6 +56,7 @@
 | `maxSkillGage` | `float` | 최대 스킬 게이지 |
 | `backgroundScrollSpeed` | `float` | 배경 스크롤 속도 (양수) |
 | `regularHealRatio` | `float` | 원정 복귀 시 체력 회복 비율 |
+| `resistanceDamageReductionPercent` | `float` | 내성 공격의 피해 감소율(%). 0~100 범위로 적용 |
 | `stageInfoDialogue` | `string` | 일반 스테이지의 망원경 대사 |
 | `bossStageInfoDialogue` | `string` | 극곰(`PolarBear`)이 등장하는 스테이지의 망원경 대사 |
 | `finalBossStageInfoDialogue` | `string` | 대장 극곰(`PolarBear_Captine`)이 등장하는 스테이지의 망원경 대사. 보스 대사보다 우선 |
@@ -62,6 +64,8 @@
 대사 템플릿은 `{0}`에 북쪽(적분), `{1}`에 남쪽(미분)의 확정된 전체 Wave 적 종류를 넣습니다. 방향별로 종류를 중복 제거하고 이름을 `, `로 연결합니다. 한 종류면 이름 하나를 표시하며, 소환 수가 0인 항목은 제외합니다. 해당 방향에 Stage가 없으면 `진입 불가`, 소환되는 적이 없으면 `적 없음`을 표시합니다. 각 placeholder를 한 번씩 사용하고, 문장에 중괄호 자체를 표시할 때는 `{{`, `}}`로 작성합니다. 어느 한 방향에 보스가 있으면 해당 등급의 템플릿을 선택합니다. 생략한 필드는 기본 에셋의 값을 유지합니다.
 
 ---
+
+내성 피해는 `RoundToInt(피해 × (1 - resistanceDamageReductionPercent / 100))`로 계산합니다. `None` 공격은 내성의 영향을 받지 않습니다.
 
 ## 2. Unit Data
 
@@ -81,6 +85,9 @@
   "unitColor": { "r": 1.0, "g": 0.5, "b": 0.0, "a": 1.0 },
 
   "maxHealth": 100,
+  "zeroResistance": false,
+  "infiniteResistance": false,
+  "attackType": 0,
   "attack": 10,
   "attackSpeed": 1.0,
   "attackRange": 100,
@@ -111,6 +118,9 @@
 | `unitDescription` | `string` | — | 유닛 설명 |
 | `unitColor` | `Color` | `(1,1,1,1)` | 유닛 고유의 RGBA 색상, 0.0~1.0 |
 | `maxHealth` | `int` | `100` | 최대 체력 |
+| `zeroResistance` | `bool` | `false` | Zero 내성 여부 |
+| `infiniteResistance` | `bool` | `false` | Infinite 내성 여부 |
+| `attackType` | `int` | `0` | 일반·스킬 공격 속성. None=0, Zero=1, Infinite=2 |
 | `attack` | `int` | `10` | 공격력 |
 | `attackSpeed` | `float` | `1.0` | 공격 속도 |
 | `attackRange` | `int` | `100` | 공격 사거리 |
@@ -159,8 +169,8 @@
 {
   "enemyType": 0,
   "health": 50,
-  "zeroDEF": 0,
-  "infDEF": 0,
+  "zeroResistance": false,
+  "infiniteResistance": false,
   "damage": 10,
   "persuade": 5,
   "speed": 2.0,
@@ -191,8 +201,8 @@
 |------|------|------|
 | `enemyType` | `int` | [EnemyType](#enemytype) |
 | `health` | `int` | 기본 체력 |
-| `zeroDEF` | `int` | Zero 타입 공격에 대한 방어력 |
-| `infDEF` | `int` | Infinite 타입 공격에 대한 방어력 |
+| `zeroResistance` | `bool` | Zero 내성 여부 |
+| `infiniteResistance` | `bool` | Infinite 내성 여부 |
 | `damage` | `int` | 기본 충돌 피해량 |
 | `persuade` | `int` | 설득 수치 |
 | `speed` | `float` | 기본 이동 속도 |
@@ -384,6 +394,8 @@ Stage 데이터는 두 가지 오버라이드 경로를 가집니다. **우선�
 ---
 
 ## 주의사항
+
+- 기존 JSON의 `zeroDEF`·`infDEF`는 각각 `zeroResistance`·`infiniteResistance`의 bool 값으로 변경하여 사용합니다. 기존 값이 양수이면 `true`, 0이면 `false`로 지정합니다.
 
 - **`FromJsonOverwrite` (Unit, Enemy, Common Settings)**
   - 기존 ScriptableObject/모델에 병합되므로, **변경할 필드만** 작성하면 됩니다.

@@ -53,6 +53,7 @@ MonoBehaviour:
     maxSkillGage: 100
     backgroundScrollSpeed: 5
     regularHealRatio: 0
+    resistanceDamageReductionPercent: 50
     stageInfoDialogue: "\uBD81\uCABD\uC73C\uB85C \uAC00\uBA74 {0}! \uB0A8\uCABD\uC73C\uB85C\uB294
       {1}! \uC801\uB4E4\uC774 \uB9E4\uBCF5 \uC911\uC774\uB2C8 \uC870\uC2EC\uD574!"
     bossStageInfoDialogue: "\uC870\uC2EC\uD574! \uBCF4\uC2A4\uAC00 \uB098\uD0C0\uB0AC\uC5B4.

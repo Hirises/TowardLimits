@@ -11,6 +11,7 @@ public abstract class LivingEntity : MonoBehaviour, IDamageable
     public SpriteRenderer SpriteRenderer => spriteRenderer;
     public GameObject Pivot => pivot;
     public Action<int, DamageType> onBeforeTakeDamage;
+    public Action<int, bool> onBeforeDamageApplied;
     public Action<int, DamageType> onAfterTakeDamage;
     public Action<int> onBeforeHeal;
     public Action<int> onAfterHeal;
@@ -33,11 +34,19 @@ public abstract class LivingEntity : MonoBehaviour, IDamageable
     public void TakeDamage(int damage, DamageType type){
         if(IsDead) return;
         onBeforeTakeDamage?.Invoke(damage, type);
-        int finalDamage = TakeDamage_Internal(damage, type);
+        bool isResistant = IsResistant(type);
+        int finalDamage = isResistant
+            ? Mathf.RoundToInt(damage * (1f - Mathf.Clamp(GameManager.instance.commonSettings.resistanceDamageReductionPercent, 0f, 100f) / 100f))
+            : damage;
+        // 사망 처리에서 VFX 구독이 해제되기 전에 확정 피해를 표시한다.
+        onBeforeDamageApplied?.Invoke(finalDamage, isResistant);
+        finalDamage = TakeDamage_Internal(finalDamage, type);
         onAfterTakeDamage?.Invoke(finalDamage, type);
     }
 
     protected abstract int TakeDamage_Internal(int damage, DamageType type);
+
+    public abstract bool IsResistant(DamageType type);
 
     public void Heal(int amount){
         if(IsDead) return;

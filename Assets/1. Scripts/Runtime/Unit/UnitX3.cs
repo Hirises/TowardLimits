@@ -5,10 +5,12 @@ using UnityEngine;
 
 public class UnitX3 : DefaultUnitBehavior
 {
+    [SerializeField] private BulletX3Behavior skillBulletPrefab;
+
     public override UnitType unitType => UnitType.UnitX3;
 
     protected override UniTask SkillLoop(CancellationToken ct){
-        ShootBullet(slot.position.y, 3, 2);
+        ShootBullet(skillBulletPrefab, slot.position.y, 3, 2);
         return UniTask.CompletedTask;
     }
 }

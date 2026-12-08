@@ -11,7 +11,7 @@ public class EntityVFX
 
     public EntityVFX(LivingEntity entity){
         this.entity = entity;
-        entity.onAfterTakeDamage += ShowDamageVFX;
+        entity.onBeforeDamageApplied += ShowDamageVFX;
         entity.onAfterHeal += ShowHealVFX;
     }
 
@@ -21,16 +21,16 @@ public class EntityVFX
         }
         damageEffectTween = null;
         if(entity != null){
-            entity.onAfterTakeDamage -= ShowDamageVFX;
+            entity.onBeforeDamageApplied -= ShowDamageVFX;
             entity.onAfterHeal -= ShowHealVFX;
             entity = null;
         }
     }
 
-    private void ShowDamageVFX(int damage, DamageType type){
+    private void ShowDamageVFX(int damage, bool isResistant){
         var inst = GameObject.Instantiate(ResourceHolder.Instance.damageVFXPrefab, entity.transform.position, Quaternion.identity);
         inst.transform.position = entity.transform.position;
-        inst.Show(damage);
+        inst.Show(damage, isResistant);
         InvokeHitFade();
     }
 

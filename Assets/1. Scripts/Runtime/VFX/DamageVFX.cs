@@ -6,8 +6,9 @@ public class DamageVFX : MonoBehaviour
     [SerializeField]
     private TMP_Text damageText;
 
-    public void Show(int damage){
+    public void Show(int damage, bool isResistant = false){
         damageText.text = damage.ToString();
+        if(isResistant) damageText.color = Color.gray;
         gameObject.SetActive(true);
     }
 

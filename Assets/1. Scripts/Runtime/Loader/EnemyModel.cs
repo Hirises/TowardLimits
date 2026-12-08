@@ -12,8 +12,8 @@ public class EnemyModel : ICloneable
 
     [Header("Stats")]
     [SerializeField] public int health;
-    [SerializeField] public int zeroDEF;
-    [SerializeField] public int infDEF;
+    [SerializeField] public bool zeroResistance;
+    [SerializeField] public bool infiniteResistance;
     [SerializeField] public bool rangeAttack;
     [SerializeField] public bool stopAtMiddle;
     [SerializeField] public bool attackWhileMoving;

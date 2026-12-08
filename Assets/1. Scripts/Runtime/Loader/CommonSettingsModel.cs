@@ -12,6 +12,7 @@ public class CommonSettingsModel
     [SerializeField] public float maxSkillGage;
     [SerializeField] public float backgroundScrollSpeed;
     [SerializeField] public float regularHealRatio;
+    [Range(0f, 100f)] public float resistanceDamageReductionPercent = 50f;
 
     [Header("Stage Info")]
     [TextArea] public string stageInfoDialogue = "북쪽으로 가면 {0}! 남쪽으로는 {1}! 적들이 매복 중이니 조심해!";

@@ -45,14 +45,15 @@ public abstract class EnemyBehavior : LivingEntity
 
     protected abstract void OnDeath_Internal();
 
+    public override bool IsResistant(DamageType type) => type switch
+    {
+        DamageType.Zero => data.zeroResistance,
+        DamageType.Infinite => data.infiniteResistance,
+        _ => false
+    };
+
     protected override int TakeDamage_Internal(int damage, DamageType type){
         int finalDamage = damage;
-        if(type == DamageType.Zero){
-            finalDamage = Mathf.RoundToInt(damage * (100f / (100 + data.zeroDEF)));
-        }
-        else if(type == DamageType.Infinite){
-            finalDamage = Mathf.RoundToInt(damage * (100f / (100 + data.infDEF)));
-        }
         health -= finalDamage;
         if(health <= 0){
             OnDeath();
