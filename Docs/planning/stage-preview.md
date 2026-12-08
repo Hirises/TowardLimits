@@ -16,8 +16,10 @@ Stage 범위·방향, Wave 범위·방향·난이도 및 마지막 Wave 전용 �
 
 베이스캠프의 `GetInfo` 버튼은 싱크함수의 스프라이트와 기존 컷씬 대화창으로 출전 정보를 표시한다. 대화 중에는 현재 대화를 유지하며, 열 때의 입력은 다음 대사 진행 입력과 분리한다. 스프라이트는 BaseCampManager의 에디터 참조로 지정한다.
 
-각 방향의 확정된 전체 Wave에서 실제 소환되는 적 종류를 최초 등장 순서로 모으고 중복을 제거한다. 종류별 이름을 `, `로 연결하여 북쪽은 `{0}`, 남쪽은 `{1}`에 넣는다. `emitOnce` 항목은 한 번 소환되며, 반복 항목은 `count > 0`인 경우 포함한다. 빈 목록은 `적 없음`으로 표시한다.
+각 방향의 확정된 전체 Wave에서 실제 소환되는 적 종류를 최초 등장 순서로 모으고 중복을 제거한다. 종류별 이름을 `, `로 연결하여 북쪽은 `{north_enemy}`, 남쪽은 `{south_enemy}`에 넣는다. `emitOnce` 항목은 한 번 소환되며, 반복 항목은 `count > 0`인 경우 포함한다. 빈 목록은 `적 없음`으로 표시한다.
 
 양쪽 적 목록에 대장 극곰(`PolarBear_Captine`)이 있으면 최종 보스 대사, 극곰(`PolarBear`)이 있으면 보스 대사, 그 외에는 일반 대사를 사용한다. 마지막 Wave 표식 `forFinalBoss`는 Wave 선택 조건으로 유지하며, 망원경의 보스 등급은 실제 적 종류를 따른다.
 
 세 대사는 CommonSettings의 `stageInfoDialogue`, `bossStageInfoDialogue`, `finalBossStageInfoDialogue`로 관리한다. JSON 경로·형식은 [Override Data 가이드](../OverrideData_Format.md#1-common-settings)를 참조한다.
+
+세 템플릿은 `{north_wave_count}`에 북쪽의 확정 Wave 수, `{north_dt}`에 북쪽의 전투 시작 DT(`Stage.DT`), `{south_wave_count}`에 남쪽의 확정 Wave 수, `{south_dt}`에 남쪽의 전투 시작 DT를 넣는다. 진입 불가 방향의 수치는 `-`로 표시한다. JSON 템플릿은 표시할 정보의 이름 기반 placeholder를 선택해서 사용한다.

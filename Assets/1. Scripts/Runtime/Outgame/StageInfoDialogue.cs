@@ -10,9 +10,13 @@ public static class StageInfoDialogue
         string template = enemies.Contains(EnemyType.PolarBear_Captine) ? settings.finalBossStageInfoDialogue
             : enemies.Contains(EnemyType.PolarBear) ? settings.bossStageInfoDialogue
             : settings.stageInfoDialogue;
-        return string.Format(template,
-            north == null ? "진입 불가" : JoinEnemyNames(northEnemies),
-            south == null ? "진입 불가" : JoinEnemyNames(southEnemies));
+        return template
+            .Replace("{north_enemy}", north == null ? "진입 불가" : JoinEnemyNames(northEnemies))
+            .Replace("{south_enemy}", south == null ? "진입 불가" : JoinEnemyNames(southEnemies))
+            .Replace("{north_wave_count}", north?.Waves.Count.ToString() ?? "-")
+            .Replace("{north_dt}", north?.Stage.DT.ToString() ?? "-")
+            .Replace("{south_wave_count}", south?.Waves.Count.ToString() ?? "-")
+            .Replace("{south_dt}", south?.Stage.DT.ToString() ?? "-");
     }
 
     private static EnemyType[] GetEnemyTypes(StagePlan plan){

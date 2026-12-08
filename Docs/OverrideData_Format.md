@@ -41,9 +41,9 @@
   "regularHealRatio": 0.3,
   "resistanceDamageReductionPercent": 50.0,
 
-  "stageInfoDialogue": "북쪽으로 가면 {0}! 남쪽으로는 {1}! 적들이 매복 중이니 조심해!",
-  "bossStageInfoDialogue": "조심해! 보스가 나타났어. 북쪽은 {0}, 남쪽은 {1}! 단단히 준비하고 출발하자!",
-  "finalBossStageInfoDialogue": "마지막 결전이야! 최종 보스가 나타났어. 북쪽은 {0}, 남쪽은 {1}! 모두 힘을 모아야 해!"
+  "stageInfoDialogue": "북쪽 {north_enemy} ({north_wave_count}웨이브, DT {north_dt}), 남쪽 {south_enemy} ({south_wave_count}웨이브, DT {south_dt})! 조심해!",
+  "bossStageInfoDialogue": "보스야! 북쪽 {north_enemy} ({north_wave_count}웨이브, DT {north_dt}), 남쪽 {south_enemy} ({south_wave_count}웨이브, DT {south_dt})!",
+  "finalBossStageInfoDialogue": "최종 보스야! 북쪽 {north_enemy} ({north_wave_count}웨이브, DT {north_dt}), 남쪽 {south_enemy} ({south_wave_count}웨이브, DT {south_dt})!"
 }
 ```
 
@@ -61,7 +61,18 @@
 | `bossStageInfoDialogue` | `string` | 극곰(`PolarBear`)이 등장하는 스테이지의 망원경 대사 |
 | `finalBossStageInfoDialogue` | `string` | 대장 극곰(`PolarBear_Captine`)이 등장하는 스테이지의 망원경 대사. 보스 대사보다 우선 |
 
-대사 템플릿은 `{0}`에 북쪽(적분), `{1}`에 남쪽(미분)의 확정된 전체 Wave 적 종류를 넣습니다. 방향별로 종류를 중복 제거하고 이름을 `, `로 연결합니다. 한 종류면 이름 하나를 표시하며, 소환 수가 0인 항목은 제외합니다. 해당 방향에 Stage가 없으면 `진입 불가`, 소환되는 적이 없으면 `적 없음`을 표시합니다. 각 placeholder를 한 번씩 사용하고, 문장에 중괄호 자체를 표시할 때는 `{{`, `}}`로 작성합니다. 어느 한 방향에 보스가 있으면 해당 등급의 템플릿을 선택합니다. 생략한 필드는 기본 에셋의 값을 유지합니다.
+대사 템플릿은 `{north_enemy}`에 북쪽(적분), `{south_enemy}`에 남쪽(미분)의 확정된 전체 Wave 적 종류를 넣습니다. 방향별로 종류를 중복 제거하고 이름을 `, `로 연결합니다. 한 종류면 이름 하나를 표시하며, 소환 수가 0인 항목은 제외합니다. 해당 방향에 Stage가 없으면 `진입 불가`, 소환되는 적이 없으면 `적 없음`을 표시합니다. 표의 placeholder를 원하는 위치에 넣으며, 같은 이름을 여러 번 사용할 수 있습니다. 어느 한 방향에 보스가 있으면 해당 등급의 템플릿을 선택합니다. 생략한 필드는 기본 에셋의 값을 유지합니다.
+
+| Placeholder | 표시 값 |
+|---|---|
+| `{north_enemy}` | 북쪽 적 종류 |
+| `{south_enemy}` | 남쪽 적 종류 |
+| `{north_wave_count}` | 북쪽 확정 Wave 수 |
+| `{north_dt}` | 북쪽 전투 시작 DT (`Stage.DT`) |
+| `{south_wave_count}` | 남쪽 확정 Wave 수 |
+| `{south_dt}` | 남쪽 전투 시작 DT (`Stage.DT`) |
+
+진입 불가 방향의 Wave 수와 DT는 `-`로 표시합니다. 표시할 정보의 placeholder만 골라 사용할 수 있습니다. 외부 JSON의 기존 숫자 placeholder는 표의 이름으로 변경해 사용합니다.
 
 ---
 

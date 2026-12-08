@@ -9,7 +9,7 @@ Toward Limits는 함수 캐릭터와 미적분을 소재로 하는 Unity 게임�
 | 베이스 캠프 보드 수치 표시와 아군 도감 이동 | [보드와 아군 도감](planning/board-encyclopedia.md) |
 | 공격 속성 전달, 속성별 내성 bool과 공통 피해 감소율, 회색 피해 표시 | [전투 속성 및 내성](planning/combat-resistance.md) |
 | 외부 JSON 데이터 형식 | [Override Data 가이드](OverrideData_Format.md) |
-| 방향별 Stage·Wave 사전 확정, 망원경의 싱크함수 대사와 보스 등급 | [출전 정보](planning/stage-preview.md) |
+| 방향별 Stage·Wave 사전 확정, 망원경의 적 종류·Wave 수·시작 DT 대사와 보스 등급 | [출전 정보](planning/stage-preview.md) |
 | 일반 적 탄환과 아군 탄환의 상쇄 횟수 `cancel_count` | [Override Data 가이드](OverrideData_Format.md#3-enemy-data) |
 | 컷씬 SO 유형별 카드 편집, 접이식 미리보기와 외부 신호 대기 설정 | [컷씬 편집기](editor/cutscene-editor.md) |
 | 유닛 전용 필드의 유닛명 접두사 규칙 | [Override Data 가이드](OverrideData_Format.md#2-unit-data) |

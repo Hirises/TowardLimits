@@ -54,14 +54,15 @@ MonoBehaviour:
     backgroundScrollSpeed: 5
     regularHealRatio: 0
     resistanceDamageReductionPercent: 50
-    stageInfoDialogue: "\uBD81\uCABD\uC73C\uB85C \uAC00\uBA74 {0}! \uB0A8\uCABD\uC73C\uB85C\uB294
-      {1}! \uC801\uB4E4\uC774 \uB9E4\uBCF5 \uC911\uC774\uB2C8 \uC870\uC2EC\uD574!"
-    bossStageInfoDialogue: "\uC870\uC2EC\uD574! \uBCF4\uC2A4\uAC00 \uB098\uD0C0\uB0AC\uC5B4.
-      \uBD81\uCABD\uC740 {0}, \uB0A8\uCABD\uC740 {1}! \uB2E8\uB2E8\uD788 \uC900\uBE44\uD558\uACE0
-      \uCD9C\uBC1C\uD558\uC790!"
-    finalBossStageInfoDialogue: "\uB9C8\uC9C0\uB9C9 \uACB0\uC804\uC774\uC57C! \uCD5C\uC885
-      \uBCF4\uC2A4\uAC00 \uB098\uD0C0\uB0AC\uC5B4. \uBD81\uCABD\uC740 {0}, \uB0A8\uCABD\uC740
-      {1}! \uBAA8\uB450 \uD798\uC744 \uBAA8\uC544\uC57C \uD574!"
+    stageInfoDialogue: "\uBD81\uCABD {north_enemy} ({north_wave_count}\uC6E8\uC774\uBE0C,
+      DT {north_dt}), \uB0A8\uCABD {south_enemy} ({south_wave_count}\uC6E8\uC774\uBE0C,
+      DT {south_dt})! \uC870\uC2EC\uD574!"
+    bossStageInfoDialogue: "\uBCF4\uC2A4\uC57C! \uBD81\uCABD {north_enemy} ({north_wave_count}\uC6E8\uC774\uBE0C,
+      DT {north_dt}), \uB0A8\uCABD {south_enemy} ({south_wave_count}\uC6E8\uC774\uBE0C,
+      DT {south_dt})!"
+    finalBossStageInfoDialogue: "\uCD5C\uC885 \uBCF4\uC2A4\uC57C! \uBD81\uCABD {north_enemy}
+      ({north_wave_count}\uC6E8\uC774\uBE0C, DT {north_dt}), \uB0A8\uCABD {south_enemy}
+      ({south_wave_count}\uC6E8\uC774\uBE0C, DT {south_dt})!"
   DEBUG_MODE: 1
   SKIP_INTENTIONAL_DELAY: 0
   SKIP_CUTSCENE: 0
