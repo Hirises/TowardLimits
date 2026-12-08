@@ -6,6 +6,7 @@ Toward Limits는 함수 캐릭터와 미적분을 소재로 하는 Unity 게임�
 
 | 필요한 정보 | 문서 |
 |---|---|
+| 베이스 캠프 보드 수치 표시와 아군 도감 이동 | [보드와 아군 도감](planning/board-encyclopedia.md) |
 | 외부 JSON 데이터 형식 | [Override Data 가이드](OverrideData_Format.md) |
 | 방향별 Stage·Wave 사전 확정, 망원경의 싱크함수 대사와 보스 등급 | [출전 정보](planning/stage-preview.md) |
 | 일반 적 탄환과 아군 탄환의 상쇄 횟수 `cancel_count` | [Override Data 가이드](OverrideData_Format.md#3-enemy-data) |

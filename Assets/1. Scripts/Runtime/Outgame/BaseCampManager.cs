@@ -14,8 +14,6 @@ public class BaseCampManager : MonoBehaviour
     [SerializeField] private UnitInfoPopup unitInfoPopup;
     [SerializeField] private TMP_Text stageText;
     [SerializeField] private string stageTextFormat = "Stage {0}";
-    [SerializeField] private TMP_Text persuadedText;
-    [SerializeField] private TMP_Text proveText;
     [SerializeField] private Sprite stageInfoSpeakerSprite;
     private void Awake(){
         instance = this;
@@ -34,8 +32,6 @@ public class BaseCampManager : MonoBehaviour
     public void Setup(){
         GameManager.instance.PrepareUpcomingStages();
         stageText.text = string.Format(stageTextFormat, GameManager.instance.playerData.stage);
-        persuadedText.text = $"{GameManager.instance.playerData.Persuaded}%";
-        proveText.text = $"{GameManager.instance.playerData.Prove}%";
         inventoryUI.Setup(GameManager.instance.playerData.units, unitReinforceArea.StartDrag, unitInfoPopup.ToggleFix);
         SetCanvasState(0);
     }
